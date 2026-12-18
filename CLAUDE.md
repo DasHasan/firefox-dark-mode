@@ -46,5 +46,5 @@ Fallback von Hand: AMO-Entwicklerecke → Neues Add-on/Neue Version, „Selbstä
 
 ## Stand (18.12.2026)
 - 0.1.0: Gmail per Filter-Invertierung, getestet in `web-ext run` (Firefox 162): Mails inkl. Drive-Freigaben, Chevrons,
-  Logo, Avatare in Frames, Vim-Keys-Hints. Noch nicht released
+  Logo, Avatare in Frames, Vim-Keys-Hints. Released 18.12.2026 (AMO unlisted, GitHub-Release), Repo öffentlich
 - Offen: weitere Seiten (`sites/<seite>.css` + Eintrag in `content_scripts`), Feinschliff Kontraste
