@@ -1,0 +1,3 @@
+dist/
+*.xpi
+dev/*.gen.js

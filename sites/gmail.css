@@ -1,0 +1,46 @@
+/* Gmail – erster Wurf: Filter-Invertierung.
+   Alle Regeln unter html.dm-on, damit der Schalter greift. */
+html.dm-on {
+  color-scheme: dark;
+  background: #fff; /* wird durch invert zu schwarz */
+  filter: invert(0.92) hue-rotate(180deg);
+}
+
+/* Bilder, Videos, Avatare zurückdrehen */
+html.dm-on img,
+html.dm-on video,
+html.dm-on picture,
+html.dm-on canvas,
+/* in eingebetteten Frames (z. B. Drive-Mails): nur Bilder zurückdrehen */
+html.dm-frame img,
+html.dm-frame video,
+html.dm-frame picture,
+html.dm-frame canvas {
+  filter: invert(1) hue-rotate(180deg);
+}
+
+/* Gmail-Logo: Googles eigene Dark-Variante einsetzen (weißer Schriftzug) */
+html.dm-on img[src*="logo_gmail_lockup_default"] {
+  content: url("https://ssl.gstatic.com/ui/v1/icons/mail/rfr/logo_gmail_lockup_dark_1x_r5.png");
+}
+
+/* Icons in Buttons (z. B. Chevrons vor/zurück): vor der Invertierung
+   abdunkeln, damit sie danach fast weiß statt grau sind */
+html.dm-on [role="button"] svg,
+html.dm-on [data-tooltip] svg {
+  filter: brightness(0.3);
+}
+
+/* Gmail-Icons als <img src="cleardot.gif"> mit Hintergrund-Sprite (z. B. Chevrons
+   Neuere/Ältere): sind Icons, keine Fotos – nicht zurückdrehen, sondern
+   abdunkeln, damit sie nach der Invertierung fast weiß sind */
+html.dm-on img[src*="cleardot.gif"] {
+  filter: brightness(0.3);
+}
+
+/* Overlays anderer Extensions (Vim Keys: Hints, HUD, Vomnibar …) nicht
+   invertieren: zurückdrehen */
+html.dm-on :is(vim-keys-find, vim-keys-help, vim-keys-hints, vim-keys-hud,
+               vim-keys-scrollmark, vim-keys-vomnibar) {
+  filter: invert(1) hue-rotate(180deg) !important;
+}
